@@ -1,0 +1,27 @@
+[package]
+name = "qerkle-iroh"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.81"
+
+[dependencies]
+anyhow = "1"
+thiserror = "1"
+blake3 = "1"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+bincode = "1"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+iroh = "0.91.0"
+iroh-blobs = "0.91.0"
+iroh-gossip = "0.91.0"
+clap = { version = "4", features = ["derive", "env"] }
+time = { version = "0.3", features = ["formatting", "parsing"] }
+argon2 = { version = "0.5", optional = true }
+
+[features]
+default = ["gossip"]
+gossip = []
+argon2_pow = ["argon2"]
